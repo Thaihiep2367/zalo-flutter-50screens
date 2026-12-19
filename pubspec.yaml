@@ -1,0 +1,20 @@
+name: zalo_redesign
+description: Zalo Redesign UX/UI Final Project — 50 High-Fi Flutter Front-end Screens (5 Modules x 10 Screens).
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
