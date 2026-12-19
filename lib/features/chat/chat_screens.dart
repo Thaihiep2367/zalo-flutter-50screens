@@ -621,14 +621,12 @@ class _GroupSettingsScreenState extends State<GroupSettingsScreen> {
               children: [
                 SwitchListTile(
                   title: const Text('Phê duyệt thành viên mới', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
-                  activeColor: ZaloColors.primary,
                   value: _approve,
                   onChanged: (v) => setState(() => _approve = v),
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
                   title: const Text('Chỉ Trưởng/Phó nhóm nhắn tin', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
-                  activeColor: ZaloColors.primary,
                   value: _adminOnly,
                   onChanged: (v) => setState(() => _adminOnly = v),
                 ),
@@ -674,14 +672,12 @@ class _CreatePollScreenState extends State<CreatePollScreen> {
               children: [
                 SwitchListTile(
                   title: const Text('Cho phép chọn nhiều phương án', style: TextStyle(fontSize: 13.5)),
-                  activeColor: ZaloColors.primary,
                   value: _multi,
                   onChanged: (v) => setState(() => _multi = v),
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
                   title: const Text('Ẩn danh sách người bình chọn', style: TextStyle(fontSize: 13.5)),
-                  activeColor: ZaloColors.primary,
                   value: _anon,
                   onChanged: (v) => setState(() => _anon = v),
                 ),

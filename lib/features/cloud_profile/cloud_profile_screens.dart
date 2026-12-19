@@ -311,7 +311,6 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
             padding: EdgeInsets.zero,
             child: SwitchListTile(
               title: const Text('Tự động sao lưu mỗi ngày qua Wi-Fi', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5)),
-              activeColor: ZaloColors.primary,
               value: _autoBackup,
               onChanged: (v) => setState(() => _autoBackup = v),
             ),
@@ -420,14 +419,12 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
               children: [
                 SwitchListTile(
                   title: const Text('Hiện trạng thái "Đã xem" (2 chiều)', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
-                  activeColor: ZaloColors.primary,
                   value: _seen,
                   onChanged: (v) => setState(() => _seen = v),
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
                   title: const Text('Hiện trạng thái trực tuyến', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
-                  activeColor: ZaloColors.primary,
                   value: _online,
                   onChanged: (v) => setState(() => _online = v),
                 ),
@@ -441,14 +438,12 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
               children: [
                 SwitchListTile(
                   title: const Text('Nhận tin nhắn từ người lạ', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
-                  activeColor: ZaloColors.primary,
                   value: _strangerMsg,
                   onChanged: (v) => setState(() => _strangerMsg = v),
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
                   title: const Text('Nhận cuộc gọi từ người lạ', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
-                  activeColor: ZaloColors.primary,
                   value: _strangerCall,
                   onChanged: (v) => setState(() => _strangerCall = v),
                 ),
@@ -536,24 +531,22 @@ class ThemeSettingsScreen extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 child: Column(
                   children: [
-                    RadioListTile<ThemeMode>(
+                    ListTile(
+                      leading: Icon(
+                        mode == ThemeMode.light ? Icons.radio_button_checked_rounded : Icons.radio_button_off_rounded,
+                        color: mode == ThemeMode.light ? ZaloColors.primary : ZaloColors.textMuted,
+                      ),
                       title: const Text('Giao diện Sáng (Zalo Light Mode)', style: TextStyle(fontWeight: FontWeight.w600)),
-                      value: ThemeMode.light,
-                      groupValue: mode,
-                      activeColor: ZaloColors.primary,
-                      onChanged: (v) {
-                        if (v != null) zaloThemeMode.value = v;
-                      },
+                      onTap: () => zaloThemeMode.value = ThemeMode.light,
                     ),
                     const Divider(height: 1),
-                    RadioListTile<ThemeMode>(
+                    ListTile(
+                      leading: Icon(
+                        mode == ThemeMode.dark ? Icons.radio_button_checked_rounded : Icons.radio_button_off_rounded,
+                        color: mode == ThemeMode.dark ? ZaloColors.primary : ZaloColors.textMuted,
+                      ),
                       title: const Text('Giao diện Tối (Zalo Dark Mode)', style: TextStyle(fontWeight: FontWeight.w600)),
-                      value: ThemeMode.dark,
-                      groupValue: mode,
-                      activeColor: ZaloColors.primary,
-                      onChanged: (v) {
-                        if (v != null) zaloThemeMode.value = v;
-                      },
+                      onTap: () => zaloThemeMode.value = ThemeMode.dark,
                     ),
                   ],
                 ),

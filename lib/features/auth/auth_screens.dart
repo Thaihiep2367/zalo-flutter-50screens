@@ -12,91 +12,109 @@ class OnboardingScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: ZaloColors.white,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  TextButton.icon(
-                    onPressed: () => Navigator.pushNamed(context, AppRoutes.directory),
-                    icon: const Icon(Icons.grid_view_rounded, size: 18),
-                    label: const Text('50 Screens'),
-                  ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: ZaloColors.bgCanvas,
-                      borderRadius: BorderRadius.circular(99),
-                    ),
-                    child: const Text('Tiếng Việt ▾', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              const Text(
-                'Zalo',
-                style: TextStyle(
-                  fontSize: 40,
-                  fontWeight: FontWeight.w900,
-                  color: ZaloColors.primary,
-                  letterSpacing: -1,
-                ),
-              ),
-              const SizedBox(height: 20),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(
-                  gradient: ZaloColors.brandGradient,
-                  borderRadius: BorderRadius.circular(20),
-                ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight - 48),
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Container(
-                      width: 72,
-                      height: 72,
-                      decoration: BoxDecoration(
-                        color: ZaloColors.alpha(ZaloColors.white, 0.2),
-                        shape: BoxShape.circle,
+                    Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            TextButton.icon(
+                              onPressed: () => Navigator.pushNamed(context, AppRoutes.directory),
+                              icon: const Icon(Icons.grid_view_rounded, size: 18),
+                              label: const Text('50 Screens'),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: ZaloColors.bgCanvas,
+                                borderRadius: BorderRadius.circular(99),
+                              ),
+                              child: const Text('Tiếng Việt ▾', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          'Zalo',
+                          style: TextStyle(
+                            fontSize: 38,
+                            fontWeight: FontWeight.w900,
+                            color: ZaloColors.primary,
+                            letterSpacing: -1,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(22),
+                          decoration: BoxDecoration(
+                            gradient: ZaloColors.brandGradient,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Column(
+                            children: [
+                              Container(
+                                width: 64,
+                                height: 64,
+                                decoration: BoxDecoration(
+                                  color: ZaloColors.alpha(ZaloColors.white, 0.2),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(Icons.chat_bubble_rounded, color: ZaloColors.white, size: 32),
+                              ),
+                              const SizedBox(height: 12),
+                              const Text(
+                                'Nhắn tin & Gọi video siêu tốc',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(color: ZaloColors.white, fontSize: 17, fontWeight: FontWeight.w700),
+                              ),
+                              const SizedBox(height: 6),
+                              const Text(
+                                'Đồng bộ đa thiết bị • Cloud cá nhân 5GB • Bảo mật 2FA',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(color: Color(0xFFDBEAFE), fontSize: 12.5),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        const Text(
+                          'Gọi video ổn định, gửi ảnh HD rõ nét và làm việc nhóm hiệu quả mọi lúc mọi nơi.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(color: ZaloColors.textSecondary, fontSize: 13.5),
+                        ),
+                      ],
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 20),
+                      child: Column(
+                        children: [
+                          ZaloButton(
+                            label: 'Đăng nhập',
+                            onPressed: () => Navigator.pushNamed(context, AppRoutes.login),
+                          ),
+                          const SizedBox(height: 12),
+                          ZaloButton(
+                            label: 'Tạo tài khoản mới',
+                            secondary: true,
+                            onPressed: () => Navigator.pushNamed(context, AppRoutes.registerName),
+                          ),
+                        ],
                       ),
-                      child: const Icon(Icons.chat_bubble_rounded, color: ZaloColors.white, size: 36),
-                    ),
-                    const SizedBox(height: 14),
-                    const Text(
-                      'Nhắn tin & Gọi video siêu tốc',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: ZaloColors.white, fontSize: 17, fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(height: 6),
-                    const Text(
-                      'Đồng bộ đa thiết bị • Cloud cá nhân 5GB • Bảo mật 2FA',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Color(0xFFDBEAFE), fontSize: 12.5),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 20),
-              const Text(
-                'Gọi video ổn định, gửi ảnh HD rõ nét và làm việc nhóm hiệu quả mọi lúc mọi nơi.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: ZaloColors.textSecondary, fontSize: 13.5),
-              ),
-              const Spacer(),
-              ZaloButton(
-                label: 'Đăng nhập',
-                onPressed: () => Navigator.pushNamed(context, AppRoutes.login),
-              ),
-              const SizedBox(height: 12),
-              ZaloButton(
-                label: 'Tạo tài khoản mới',
-                secondary: true,
-                onPressed: () => Navigator.pushNamed(context, AppRoutes.registerName),
-              ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );
@@ -462,14 +480,12 @@ class _DeviceSecurityScreenState extends State<DeviceSecurityScreen> {
               children: [
                 SwitchListTile(
                   title: const Text('Bảo mật 2 lớp (2FA) máy lạ', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
-                  activeColor: ZaloColors.primary,
                   value: _twoFa,
                   onChanged: (v) => setState(() => _twoFa = v),
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
                   title: const Text('Cảnh báo phiên đăng nhập mới', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
-                  activeColor: ZaloColors.primary,
                   value: _loginAlert,
                   onChanged: (v) => setState(() => _loginAlert = v),
                 ),

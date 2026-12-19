@@ -244,15 +244,15 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
             padding: EdgeInsets.zero,
             child: Column(
               children: scopes.map((s) {
-                return RadioListTile<String>(
+                final selected = _scope == s;
+                return ListTile(
                   dense: true,
+                  leading: Icon(
+                    selected ? Icons.radio_button_checked_rounded : Icons.radio_button_off_rounded,
+                    color: selected ? ZaloColors.primary : ZaloColors.textMuted,
+                  ),
                   title: Text(s, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
-                  value: s,
-                  groupValue: _scope,
-                  activeColor: ZaloColors.primary,
-                  onChanged: (v) {
-                    if (v != null) setState(() => _scope = v);
-                  },
+                  onTap: () => setState(() => _scope = s),
                 );
               }).toList(),
             ),
@@ -532,14 +532,12 @@ class _FeedNotificationsScreenState extends State<FeedNotificationsScreen> {
               children: [
                 SwitchListTile(
                   title: const Text('Cho người lạ xem 10 bài gần nhất', style: TextStyle(fontSize: 13.5)),
-                  activeColor: ZaloColors.primary,
                   value: _strangerView,
                   onChanged: (v) => setState(() => _strangerView = v),
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
                   title: const Text('Cho người lạ bình luận bài viết', style: TextStyle(fontSize: 13.5)),
-                  activeColor: ZaloColors.primary,
                   value: _strangerComment,
                   onChanged: (v) => setState(() => _strangerComment = v),
                 ),
